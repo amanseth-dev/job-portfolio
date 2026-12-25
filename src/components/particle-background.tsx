@@ -2,10 +2,12 @@
 
 import React, { useCallback } from "react";
 import Particles from "react-tsparticles";
-import type { Container, Engine } from "tsparticles-engine";
+import type { Engine } from "tsparticles-engine";
 import { loadSlim } from "tsparticles-slim";
+import { useTheme } from "next-themes";
 
 export default function ParticleBackground() {
+    const { resolvedTheme } = useTheme();
     const particlesInit = useCallback(async (engine: Engine) => {
         await loadSlim(engine);
     }, []);
@@ -23,60 +25,43 @@ export default function ParticleBackground() {
                 fpsLimit: 120,
                 interactivity: {
                     events: {
-                        onHover: {
-                            enable: true,
-                            mode: "repulse",
-                        },
                         resize: true,
-                    },
-                    modes: {
-                        repulse: {
-                            distance: 100,
-                            duration: 0.4,
-                        },
                     },
                 },
                 particles: {
                     color: {
-                        value: "hsl(var(--foreground))",
-                    },
-                    links: {
-                        color: "hsl(var(--foreground))",
-                        distance: 150,
-                        enable: true,
-                        opacity: 0.2,
-                        width: 1,
+                        value: resolvedTheme === "dark" ? "#ffffff" : "#334155",
                     },
                     move: {
-                        direction: "none",
+                        direction: "bottom",
                         enable: true,
                         outModes: {
-                            default: "bounce",
+                            default: "out",
                         },
-                        random: false,
-                        speed: 1,
+                        random: true,
+                        speed: { min: 1, max: 2 },
                         straight: false,
                     },
                     number: {
                         density: {
                             enable: true,
-                            area: 800,
+                            area: 1000,
                         },
-                        value: 80,
+                        value: 70,
                     },
                     opacity: {
-                        value: 0.2,
+                        value: { min: 0.25, max: 0.65 },
                     },
                     shape: {
                         type: "circle",
                     },
                     size: {
-                        value: { min: 1, max: 3 },
+                        value: { min: 1, max: 4 },
                     },
                 },
                 detectRetina: true,
             }}
-            className="absolute inset-0 -z-10"
+            className="pointer-events-none fixed inset-0 z-0"
         />
     );
 };

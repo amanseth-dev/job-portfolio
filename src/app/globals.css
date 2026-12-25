@@ -73,3 +73,102 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+  .snowy-button {
+    position: relative;
+    overflow: visible;
+  }
+
+  .snowy-button::before,
+  .snowy-button::after {
+    position: absolute;
+    content: "";
+    pointer-events: none;
+  }
+
+  .snowy-button::before {
+    top: -3px;
+    right: 4px;
+    left: 4px;
+    height: 6px;
+    border-radius: 50% 50% 45% 45%;
+    background: #fff;
+    box-shadow: 0 -1px 2px rgb(255 255 255 / 55%);
+    opacity: 1;
+  }
+
+  .snowy-button::after {
+    top: -8px;
+    left: 4px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff 0 24%, #e6f3ff 75%);
+    box-shadow: 0 1px 3px rgb(20 45 70 / 28%);
+    opacity: 0;
+  }
+
+  .snowy-button:hover::before,
+  .snowy-button:focus-visible::before {
+    animation: button-snow-recollect 1.6s ease-in-out both;
+  }
+
+  .snowy-button:hover::after,
+  .snowy-button:focus-visible::after {
+    animation: button-snowball-roll 1.6s ease-in both;
+  }
+}
+
+@keyframes button-snowball-roll {
+  0%,
+  5% {
+    left: 4px;
+    top: -8px;
+    opacity: 0;
+    transform: rotate(0);
+  }
+  12% {
+    opacity: 1;
+  }
+  68% {
+    left: calc(100% - 15px);
+    top: -8px;
+    opacity: 1;
+    transform: rotate(540deg);
+  }
+  78% {
+    left: calc(100% - 15px);
+    top: 0;
+    opacity: 1;
+    transform: rotate(630deg);
+  }
+  100% {
+    left: calc(100% - 15px);
+    top: 28px;
+    opacity: 0;
+    transform: rotate(810deg);
+  }
+}
+
+@keyframes button-snow-recollect {
+  0%,
+  78% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowy-button:hover::after,
+  .snowy-button:focus-visible::after {
+    animation: none;
+  }
+
+  .snowy-button:hover::before,
+  .snowy-button:focus-visible::before {
+    animation: none;
+  }
+}

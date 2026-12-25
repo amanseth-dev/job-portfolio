@@ -3,7 +3,6 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight, CalendarDays } from 'lucide-react';
 import Link from 'next/link';
-import ParticleBackground from '@/components/particle-background';
 import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
 
@@ -16,7 +15,6 @@ export default function Hero() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.1 }}
     >
-      <ParticleBackground />
       <div className="max-w-3xl mx-auto text-center">
         <div className="md:hidden">
           <h1 className="text-3xl font-bold tracking-tight text-foreground font-headline">
